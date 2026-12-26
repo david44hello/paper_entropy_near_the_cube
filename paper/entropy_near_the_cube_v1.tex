@@ -1,0 +1,814 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Even Isotropic Log-Concave Laws Near the Cube Have Nearly the Cube's Entropy per Dimension, with Sharp Exponents},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ep}{\mathbb E_*}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\trn}{\operatorname{tr}_n}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\norm}[1]{\left\|#1\right\|_2}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\1}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Entropy of log-concave laws near the cube]{Even Isotropic Log-Concave Laws Near the Cube Have Nearly the Cube's Entropy per Dimension, with Sharp Exponents}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A23; Secondary 60E15, 94A17, 49Q22}
+\keywords{log-concave measures, differential entropy, cube, slicing problem, Wasserstein distance, optimal transport, fourth moments, stability, approximate product structure}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25670097}{December 26, 2026, 23:25 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/MRLLQ.PVPNL}{mathpreprints.org/MRLLQ.PVPNL}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Let $X$ be a random vector in $\mathbb R^n$ with an even log-concave law $\mu$ and covariance matrix $I$, and let $U_n$ be the uniform law on the cube $[-\sqrt3,\sqrt3]^n$, which has covariance matrix $I$ as well. The entropy form of the sharp slicing conjecture for symmetric convex bodies states that the differential entropy $h(\mu)$ is never below $h(U_n)=\frac n2\log12$. We do not prove this conjecture. We prove that laws close to the cube have entropy close to that of the cube, with sharp exponents and with an absolute constant $C$ in every dimension:
+\[
+ \left|\frac{h(\mu)}n-\frac12\log12\right|\le C\min\left\{
+ \left(\frac{W_2^2(\mu,U_n)}n\right)^{1/3},
+ \left(\frac1n\sum_{i=1}^n\mathbb E X_i^4-\frac95\right)^{1/2}
+ \right\}.
+\]
+Here $W_2$ is the quadratic Wasserstein distance, and $9/5$ is the fourth moment of each coordinate of the cube. Both exponents are optimal already in dimension one, where our examples have larger entropy than the uniform law. A possible entropy shortfall $h(\mu)<h(U_n)$ obeys a stronger bound, in which the transport exponent $1/3$ improves to $2/3$ up to a logarithmic factor.
+In the fourth moment bound, the lower estimate for $h(\mu)$ rests on a second theorem, which does not need evenness. If $k$ coordinates of an isotropic log-concave random vector have nearly uniform marginal densities $p_i$, then its law is close to the product of the law of the other coordinates and $k$ uniform laws on $[-\sqrt3,\sqrt3]$. The squared transport cost is at most an absolute constant times the sum of the deficits $1-1/(12\|p_i\|_\infty^2)$.
+A third theorem holds for all laws with finite second moments on a product of Euclidean spaces. The squared Wasserstein distance to a product law is at most $289$ times the sum of the squared distances to the laws obtained by replacing one block at a time by an independent draw from its target marginal.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/MRLLQ.PVPNL}{mathpreprints.org/MRLLQ.PVPNL} and \href{https://github.com/david44hello/paper_entropy_near_the_cube/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 23:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25670097}{doi:10.5281/zenodo.25670097} (latest \href{https://doi.org/10.5281/zenodo.25670096}{25670096}) \textperiodcentered{} \href{https://github.com/david44hello/paper_entropy_near_the_cube/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}
+
+A probability law on $\R^n$ is log-concave if it has a density of the form $e^{-V}$ with $V$ convex and with values in $(-\infty,+\infty]$. It is isotropic if it is centered with covariance matrix $I$, and even if it is invariant under $x\mapsto-x$. For a law $\mu$ with density $f$ let $h(\mu)=-\int f\log f$ be its differential entropy, with natural logarithms and $0\log0=0$. Put $R=\sqrt3$, let $U$ be the uniform probability law on $[-R,R]$ and put $U_n=U^{\otimes n}$. This is the uniform law on a cube. It is isotropic, and $h(U_n)/n=\log(2\sqrt3)=\frac12\log12$.
+
+Among all even isotropic log-concave laws on $\R^n$ the cube is conjectured to have the smallest entropy, that is, $h(\mu)/n\ge\frac12\log12$. This is the entropy form of the sharp slicing conjecture for origin-symmetric convex bodies \cite[Conjecture 4 ii)]{FMS}. It was proved for $n=1$ by Madiman, Nayar and Tkocz \cite{MNT}. We do not prove it here. We ask how far the entropy can be from that of the cube, above it or below it, when the law is close to the cube, and we look for bounds that do not depend on the dimension. We measure closeness in two ways. The first is the quadratic Wasserstein distance, $W_2^2(P,M)=\inf\E|A-B|^2$ over couplings of the two laws, with the ordinary Euclidean norm. The second is the average fourth moment of the coordinates, which for the cube equals $9/5$.
+
+\begin{theorem}\label{th:main}
+Let $X=(X_1,\ldots,X_n)$ have an even isotropic log-concave law $\mu$ on $\R^n$, $n\ge1$, and let $U_n$ be the uniform law on $[-\sqrt3,\sqrt3]^n$. Put
+\[
+ q=\frac{W_2^2(\mu,U_n)}{n},\qquad
+ \varepsilon=\frac1n\sum_{i=1}^n\big(\E X_i^4-9/5\big).
+\]
+Then $\varepsilon\ge0$, and for an absolute constant $C$,
+\begin{equation}\label{eq:main}
+ \left|\frac{h(\mu)}n-\frac12\log12\right|
+ \le C\min\{q^{1/3},\sqrt{\varepsilon}\}.
+\end{equation}
+Moreover, with $p_i$ the density of $X_i$ taken continuous at zero, the estimate \eqref{eq:main} holds also with $\varepsilon$ replaced by
+\[
+ \eta=\frac1n\sum_{i=1}^n\left(1-\frac1{12p_i(0)^2}\right).
+\]
+Here $\eta\ge0$. In these bounds for $|h(\mu)/n-\frac12\log12|$ the exponent $1/3$ of $q$ and the exponent $1/2$ of $\varepsilon$ and of $\eta$ are optimal, that is, they cannot be replaced by larger ones, even for $n=1$. For the lower bound on $h(\mu)$ one has the stronger estimate
+\begin{equation}\label{eq:short}
+ \tfrac12\log12-h(\mu)/n\le C q^{2/3}\log^{3/2}(e+1/q)
+\end{equation}
+with the right side defined as zero at $q=0$.
+\end{theorem}
+
+The reference cube and the coordinate marginals refer to the same arbitrary orthonormal frame. The square-root lower bounds use Song and Zhang \cite[Theorem 6.1]{SZ}. If $\mu$ is uniform on an origin-symmetric convex body $K$ and has covariance $I$, the left side of \eqref{eq:main} equals $|\log(|K|^{1/n}/(2\sqrt3))|$. Theorem~\ref{th:main} leaves the conjecture open, since \eqref{eq:short} bounds a possible entropy shortfall and does not exclude it. The examples in Section~\ref{sec:opt} that prove optimality have entropy above that of the interval.
+
+In \cite{Goel} we prove that the entropy conjecture and the sharp slicing conjecture for origin-symmetric convex bodies are equivalent, when each is stated in all dimensions and together with its equality cases. The present paper is independent of that result.
+
+Polyanskiy and Wu \cite[Section 2]{PW} give Wasserstein continuity bounds for differential entropy under regularity assumptions on densities. The cube has a discontinuity at its boundary and does not have their log-gradient regularity. We use the Gaussian transport identity in Kipp and Milman \cite[Lemma 2.2]{KM} to compare the logarithms of the transport derivatives, and we refer to \cite[Remark 2.3]{KM} for its earlier sources. Their gradient estimates for the Jacobian and its logarithm are saturated at the cube. Our comparison uses a function of the Jacobian chosen to cancel the first variation at the cube. A second test controls the small eigenvalues where the logarithm is most sensitive.
+
+\subsection*{Transport to a product}
+We prove $q\lesssim\eta\lesssim\varepsilon$, where $A\lesssim B$ means $A\le CB$ with an absolute constant $C$. This yields the square-root lower bound via \eqref{eq:short} because
+\[
+ q^{2/3}\log^{3/2}(e+1/q)\lesssim\sqrt q\qquad(0<q\le2).
+\]
+The independent coupling shows that always $q\le2$. The upper bound uses only scalar tails. The transport estimate holds for any subset of coordinates, retaining the joint law of the remaining ones.
+
+Write $\Law(Y)$ for the law of a random vector $Y$. For a real random variable $Z$ of variance one with bounded density $p$ put
+\begin{equation}\label{eq:deficit}
+ d(Z)=1-\frac{1}{12\|p\|_\infty^2}.
+\end{equation}
+This is nonnegative by comparison with an interval of density $\|p\|_\infty$ centered at the mean. Vanishing characterizes uniformity on that interval. The following theorem also controls dependence on the remaining coordinates.
+
+\begin{theorem}\label{th:split}
+Let $Y=(X,Z_1,\ldots,Z_k)$ have a log-concave density, mean zero and covariance identity on $\R^n\times\R^k$, where $n\ge0$ and $k\ge1$. Let $U$ be the uniform law on $[-\sqrt3,\sqrt3]$ and let $d(Z_i)$ be the deficit defined in \eqref{eq:deficit}. For an absolute constant $C$,
+\begin{equation}\label{eq:height}
+ W_2^2\big(\Law(Y),\Law(X)\otimes U^{\otimes k}\big)
+ \le C\sum_{i=1}^k d(Z_i).
+\end{equation}
+If each $Z_i$ has an even density, we also have
+\begin{equation}\label{eq:four}
+ W_2^2\big(\Law(Y),\Law(X)\otimes U^{\otimes k}\big)
+ \le C\sum_{i=1}^k(\E Z_i^4-9/5).
+\end{equation}
+\end{theorem}
+
+When $n=0$ the first factor is omitted. The coordinates can be chosen along any orthonormal system. The theorem is quantitative even for a single specified direction. In particular, an exactly uniform marginal splits off as an independent factor. The theorem does not assert existence of a direction with a nearly uniform marginal.
+
+The following estimate will let us work with a single scalar coordinate. Products of laws are written with factors in their original positions.
+
+\begin{theorem}\label{th:prod}
+Let $k\ge1$, let $P$ be a probability law on an orthogonal sum $E_0\oplus\cdots\oplus E_k$ of Euclidean spaces, where $E_0$ can be zero-dimensional, and let $M_i$ be a probability law on $E_i$ for $1\le i\le k$. Assume finite second moments throughout. Let $P_0$ be the marginal of $P$ on $E_0$ and $P_{-i}$ its marginal on all blocks except $E_i$. Put
+$M=P_0\otimes\bigotimes_{i=1}^k M_i$ and $R_iP=P_{-i}\otimes M_i$. Then
+\begin{equation}\label{eq:resample}
+ W_2^2(P,M)\le 289\sum_{i=1}^k W_2^2(P,R_iP).
+\end{equation}
+\end{theorem}
+
+Each term on the right allows all blocks to move in the coupling. This distinction matters. For instance, if a uniform square is rotated by a small angle $\theta$, a horizontal slice near the upper end may miss a fixed fraction of the horizontal range. Requiring the vertical coordinate to stay fixed when replacing the horizontal law can then require squared cost at least $c|\theta|$, while unrestricted transport costs $O(\theta^2)$, as detailed in Section~\ref{sec:sharp}. In a related direction, Marton \cite{Marton} uses conditional distributions and Gibbs updates in transportation inequalities. Here we work with unconditional distances on the entire space and impose no regularity on the product factors. The numerical constant in \eqref{eq:resample} is not optimized.
+
+We first prove Theorem~\ref{th:prod}. For Theorem~\ref{th:split}, we use the dimension-free Poincar\'e inequality of Song and Zhang \cite[Theorem 6.1]{SZ}. We single out one coordinate $Z$, which we call the height, and apply the inequality on the horizontal sections $\{Z=z\}$. The resulting estimate controls centered transport between interior slices. A midpoint argument converts that estimate into a bound for transporting the other slices to the central one with a relaxed density constraint. We then remove the density error using the scalar coordinate. Here and below $C,c$ denote positive absolute constants that may change, and $A\lesssim B$ means $A\le CB$. We use standard quadratic transport facts, including the convex potential characterization, duality and the criterion for convergence in $W_2$, as in \cite{Villani}.
+
+\section{Transport under separate replacements}
+\begin{proof}[Proof of Theorem~\ref{th:prod}]
+Take an optimal pair $(A,B)$ with laws $P$ and $M$, and put $W=W_2(P,M)$. There is a proper closed convex function $\varphi$ with $B\in\partial\varphi(A)$ almost surely. Let
+\[
+ J=(I+\partial\varphi)^{-1},\qquad
+ f(x)=(\varphi+|\cdot|^2/2)^*(2x)-|x|^2 ,
+\]
+where the star denotes convex conjugation. The quadratically regularized maximization has a unique maximizer, so $\nabla f(x)=2J(2x)-2x$. By monotonicity of $\partial\varphi$, $2J-I$ is 1-Lipschitz. Thus $\nabla f$ is 2-Lipschitz, and $\nabla f((A+B)/2)=A-B$. We write $Pg$ and $Mg$ for the integrals of a function $g$ against $P$ and $M$. Integration along the segment gives
+\begin{equation}\label{eq:mid}
+ P f-M f\ge W^2/2,\qquad \|\nabla f\|_{L^2(M)}\le 2W .
+\end{equation}
+Indeed, the gradient error at fraction $s$ of the segment relative to its midpoint is at most $2|s-1/2|\,|A-B|$.
+
+Use $R_i$ on functions to integrate block $i$ against $M_i$ with the rest fixed. The operators commute and are idempotent. All block products and sums below run from 1 to $k$ unless indicated. For $0\le r\le1$ put
+\[
+ T_r=\prod_i (r I+(1-r)R_i),\qquad
+ h_i=\int_0^1 (I-R_i)T_r f\,\frac{dr}{r}.
+\]
+The integrand extends polynomially to zero since $(I-R_i)T_r=r(I-R_i)\prod_{j\ne i}(r I+(1-r)R_j)$. In particular $\Lip(\nabla h_i)\le4$ since partial averaging preserves a gradient Lipschitz bound. By differentiation of $T_r f$,
+\begin{equation}\label{eq:decomp}
+ f-T_0 f=\sum_i h_i,\qquad P T_0 f=M f,\qquad R_i h_i=0 .
+\end{equation}
+
+We control the vector of gradients in two ways. First fix $0<r<1$. Let $\xi_i$ be independent Bernoulli variables of mean $r$ and $D$ the orthogonal projection retaining block zero and the blocks with $\xi_i=1$. Draw $B'$ of law $M$ independently. For $V_x=Dx+(I-D)B'$ we have $T_r f(x)=\E f(V_x)$, while $R_iT_r f(x)$ is the expectation conditional on $\xi_i=0$. Subtract and differentiate to get
+\[
+ \nabla(I-R_i)T_r f(x)
+ =\E\left[\frac{\xi_i-r}{1-r}D\nabla f(V_x)\right].
+\]
+All such differentiations are justified by the at most linear growth of the gradient. Subtract the formulas at $x$ and $y$ with common randomness. Bessel's inequality applied componentwise with the orthonormal functions $(\xi_i-r)/\sqrt{r(1-r)}$ gives
+\begin{align*}
+ \sum_i |\nabla (I-R_i)T_r f(x)-\nabla(I-R_i)T_r f(y)|^2
+ &\le \frac{r}{1-r}\E|D(\nabla f(V_x)-\nabla f(V_y))|^2\\
+ &\le \frac{4r}{1-r}|x-y|^2 .
+\end{align*}
+By Minkowski's inequality $x\mapsto(\nabla h_i(x))_i$ is Lipschitz with constant at most $2\int_0^1 dr/\sqrt{r(1-r)}=2\pi$.
+
+Second, $\sum_i M|\nabla h_i|^2\le M|\nabla f|^2$. To see this decompose over subsets $S$ of $\{1,\ldots,k\}$,
+\[
+ f_S=\prod_{i\in S}(I-R_i)\prod_{i\notin S}R_i f,\qquad
+ f=\sum_S f_S,\qquad h_i=\sum_{S\ni i} f_S/|S|.
+\]
+The last formula uses $T_r f_S=r^{|S|} f_S$. For each block $j$ including zero the gradients $\nabla_j f_S$ are mutually orthogonal in $L^2(M)$. If $j>0$, only sets containing $j$ contribute. Any two contributing sets differ on a resampled block other than $j$, on which one partial gradient averages to zero and the other is constant. Thus each nonempty set contributes to the sum of squared norms with weight $1/|S|\le1$. This uses ambient gradients and works also on discrete supports.
+
+Combining both bounds on the optimal pair with \eqref{eq:mid} yields
+\[
+ \left(\sum_i P|\nabla h_i|^2\right)^{1/2}\le (2+2\pi) W.
+\]
+Set $b_i=W_2^2(P,R_iP)$ and $b=\sum_i b_i$. Taylor's inequality at the first endpoint of an optimal coupling for each $b_i$ gives, by \eqref{eq:decomp},
+\[
+ P h_i\le (P|\nabla h_i|^2)^{1/2}\sqrt{b_i}+2b_i.
+\]
+Sum and use Cauchy--Schwarz to obtain $W^2/2\le(2+2\pi)W\sqrt b+2b$, which implies $W\le17\sqrt b$.
+\end{proof}
+
+\section{Estimates on scalar marginals}
+
+Let $Z$ be centered with variance one and log-concave density $p$. Set
+\[
+ H=\|p\|_\infty,\qquad a=1/(2H),\qquad d=d(Z)=1-a^2/3.
+\]
+We can use the upper semicontinuous representative throughout. Subtracting the second moment of the uniform law on $[-a,a]$ and using equal masses gives
+\begin{equation}\label{eq:scalar}
+ d=\int_{|z|\le a}(a^2-z^2)(H-p(z))\,dz+
+ \int_{|z|>a}(z^2-a^2)p(z)\,dz\ge0.
+\end{equation}
+This proves the equality assertion about $d$ in the introduction. The increasing quantile map $S$ sending $p$ to $U$ satisfies
+\begin{equation}\label{eq:quant}
+ \E|Z-S(Z)|^2\lesssim d.
+\end{equation}
+Indeed for $F$ the distribution function of $Z$ put $V=a(2F(Z)-1)$. Then $V$ and $Z-V$ are nondecreasing functions of $Z$ since $2ap\le1$. Their covariance is nonnegative, so $\E(Z-V)^2\le d$. Use $S(Z)=RV/a$ and $R-a\le Rd$.
+
+Assume for now that $p$ is twice continuously differentiable and positive, and that $d$ is sufficiently small. Put $\sigma=\sqrt d$ and $r(z)=\log(H/p(z))$, a nonnegative convex function. We have $a\asymp1$, $H\asymp1$, where $\asymp$ denotes two-sided comparison by absolute constants, and
+\begin{align}
+ \Prob(|Z|>a)&\lesssim\sigma,\label{eq:tailmass}\\
+ \sup_{|z|\le1}(r(z)+|r'(z)|)&\lesssim d,\label{eq:middle}\\
+ r(z)&\gtrsim(1+|z|)/\sigma\qquad(|z|\ge2).\label{eq:far}
+\end{align}
+For \eqref{eq:tailmass} use the bound $H$ on the density in the strip $a<|z|\le a+\sigma$ and \eqref{eq:scalar} beyond it. This tail probability equals the integral of $H-p$ inside $[-a,a]$. By \eqref{eq:scalar}, each of the intervals $[5/4,3/2]$ and $[-3/2,-5/4]$ contains a point with $H-p\lesssim d$. Convexity of $r$ between them and interior secants prove \eqref{eq:middle}. For a sufficiently large absolute $L$ there are points in $[a-L\sigma,a]$ and $[a,a+L\sigma]$ with densities at least $3H/4$ and at most $H/4$, respectively, by the integrated deficits. Extending the resulting secant of $r$ to the right gives \eqref{eq:far} since $a\le R<2$. Apply the argument to $-Z$ for the other end.
+
+We record one further consequence useful for integrating density errors. Put
+\[
+ M_z=\frac{H^2}{p(0)p(z)} .
+\]
+Then
+\begin{equation}\label{eq:twodensity}
+ \iint p(z)p(y)\big(\min(M_z,M_y)-1\big)\,dy\,dz\lesssim d .
+\end{equation}
+By \eqref{eq:middle}, $H/p(0)=1+O(d)$, so it suffices to replace $M_z$ by $H/p(z)$. Split at $|z|=|y|$ and use the bound $H/p(z)$ on the minimum when $|z|\le|y|$. The integral is then at most
+\[
+ 2\int (H-p(z))\Prob(|Z|\ge |z|)\,dz .
+\]
+Inside $[-a,a]$ the tail is at most $2H(a-|z|)+O(\sigma)$, giving $O(d)$ by \eqref{eq:scalar} and \eqref{eq:tailmass}. Outside, use $\E(|Z|-a)_+\lesssim d$ from \eqref{eq:scalar}.
+
+The following lemma requires neither smoothness nor small $d$.
+
+\begin{lemma}\label{lem:four}
+For a real $Z$ of variance one with even log-concave density $p$, $d(Z)\lesssim \E Z^4-9/5$.
+\end{lemma}
+\begin{proof}
+By integrating superlevel intervals, $Z$ is a mixture of centered uniform intervals with random half-length $B$. In particular $2p(t)=\E[B^{-1}\1_{B\ge |t|}]$ at continuity points with no atom at $|t|$, $\E B^2=3$ and $\E(B^2-3)^2=5\epsilon$ for $\epsilon=\E Z^4-9/5$. We may assume $\epsilon$ small. The event $B<3R/4$ has probability $O(\epsilon)$, while $7R/8\le B\le9R/8$ has probability $1-O(\epsilon)$. Hence $p$ is bounded below by an absolute constant on $[0,3R/4]$, and $p(R/2)-p(3R/4)=O(\epsilon)$ since $1/B$ is bounded on this band of half-lengths. Both endpoints are interior and have no atoms of $B$ by continuity of $p$. Concavity of $\log p$ gives
+\[
+ \log p(0)-\log p(R/2)\le2\big(\log p(R/2)-\log p(3R/4)\big)\lesssim\epsilon .
+\]
+As $p(R/2)\le 1/R$, the contribution to $\E(1/B)$ below $R/2$ is $O(\epsilon)$. Above that cutoff Taylor-expand $(B^2)^{-1/2}$ at 3, with error $O((B^2-3)^2)$. The omitted constant and linear terms on the small event cost $O(\epsilon)$. Thus $2H=\E(1/B)=1/R+O(\epsilon)$ as required.
+\end{proof}
+
+\section{Transport along sections}
+
+We use two standard transport facts, recalling the arguments for the versions needed. First, if $(A,B)$ is an optimal coupling of finite quadratic cost between Lebesgue densities $f_0,f_1$, the law of $V_s=(1-s)A+sB$ for $0<s<1$ has density $f_s$ satisfying
+\begin{equation}\label{eq:interp}
+ f_s(V_s)\le f_0(A)^{1-s} f_1(B)^s\quad\text{almost surely}.
+\end{equation}
+Indeed the endpoints are Lipschitz functions of $V_s$. For $A$ use the gradient of the conjugate of $(1-s)|\cdot|^2/2+s\varphi$ with $\varphi$ as in Section 2. For $B$ reverse the roles, or take the complementary map. Both derivatives $D_0,D_1$ are positive semidefinite a.e. and $(1-s)D_0+sD_1=I$. The interpolated law is absolutely continuous since the first map sends null sets to null sets. By the area formula applied to images of sets, its density is at most $f_0(A)\det D_0$ and at most $f_1(B)\det D_1$. Taking the weighted geometric mean proves \eqref{eq:interp} by concavity of log determinant.
+
+Second, a weakly continuous path of laws $\nu_t$ with finite second moments has
+\begin{equation}\label{eq:speed}
+ W_2(\nu_l,\nu_b)\le\int_l^b v(t)\,dt
+\end{equation}
+if $v$ is a continuous nonnegative bound on its speed in the following sense. For every smooth bounded test $\psi(t,x)$ with bounded derivatives the integral is absolutely continuous and
+\[
+ \frac d{dt}\int\psi\,d\nu_t\le \int\partial_t\psi\,d\nu_t+
+ v(t)\Big(\int|\nabla_x\psi|^2d\nu_t\Big)^{1/2}
+ \quad\text{a.e.}
+\]
+For a test with $\partial_t\psi+|\nabla_x\psi|^2/2\le0$, the increment on any subinterval is at most half the integral of $v^2$ there. Taking the supremum bounds the squared distance by the interval length times the integral of $v^2$, by quadratic duality. Indeed, starting at time $s$ with a bounded Lipschitz function $h$ one may take the infimum of $h(y)+|x-y|^2/(2(t-s))$ over $y$. This is Lipschitz in space and time and solves the equality a.e., by differentiation at a minimizer. Smooth convolution on smaller interior time intervals preserves the inequality by convexity, and one passes to the endpoints by continuity. Bounded Lipschitz dual functions suffice by first truncating the cost from above, using its Lipschitz bound, then taking increasing limits by tightness of plans. The full-cost infimum is at least the truncated one. Summing distances over fine partitions proves \eqref{eq:speed}.
+
+Consider now $(X,Z)$ isotropic log-concave on $\R^n\times\R$, $n\ge1$, with $d=d(Z)$ below a sufficiently small absolute constant. We call the directions of $X$ horizontal and the value of $Z$ the height. Initially let the density be $e^{-V(x,z)}$ with $V$ smooth and $\alpha I\preceq D^2V\preceq\beta I$ for some $0<\alpha\le\beta<\infty$. Use the notation of Section 3. Denote the conditional law of $X$ at height $z$ by $\mu_z(dx)=e^{-V(x,z)}dx/p(z)$, its mean by $m_z$ and its translate to mean zero by $\bar\mu_z$.
+
+We use the dimension-free Poincar\'e theorem \cite[Theorem 6.1]{SZ}. By applying it after whitening and using the chain rule, the Poincar\'e constant of any full-dimensional log-concave law $\zeta$ satisfies
+\begin{equation}\label{eq:kls}
+ C_P(\zeta)\lesssim\|\Cov(\zeta)\|_{\rm op},\qquad
+ \Var_\zeta b\le C_P(\zeta)\int|\nabla b|^2d\zeta .
+\end{equation}
+Here the second inequality defines the least such constant over smooth bounded tests with bounded gradients. We have
+\begin{equation}\label{eq:cond}
+ |m_z|+\|\Cov(\mu_z)\|_{\rm op}^{1/2}\lesssim1+r(z).
+\end{equation}
+For a horizontal unit vector $u$ put $\chi(z)=p(z)\int\exp(c u^\top x)d\mu_z(x)$ with $c$ small and positive. By Pr\'ekopa's theorem $\chi$ is log-concave. Its integral is bounded by the usual one-dimensional exponential tails, obtained by continuing the log-concave survival functions of $\pm u^\top X$ beyond the levels $-2,2$ using Chebyshev's inequality. On a subset of $[-1,1]$ of length at least one, $\chi$ is bounded below by an absolute constant by \eqref{eq:middle}, $\E|u^\top X|\le1$ and Jensen. Integrating $\chi$ over the midpoints between $z$ and this set gives a lower bound proportional to $\sqrt{\chi(z)}$. Thus $\chi(z)\lesssim1$. Using both signs gives conditional tails bounded by $\min(1,C e^{r(z)-ct})$ for $|u^\top X|\ge t$. Integrating yields \eqref{eq:cond}.
+
+\begin{lemma}\label{lem:velocity}
+For $l<b$ the centered slices satisfy
+\[
+ W_2(\bar\mu_l,\bar\mu_b)\lesssim\int_l^b (1+r(z))\sqrt{r''(z)}\,dz .
+\]
+\end{lemma}
+\begin{proof}
+Fix $z$. Within this proof use $\E$ for expectation under $\mu_z$ and $\nabla$ for the horizontal gradient. Put $L=-\Delta_x+\nabla_x V\cdot\nabla_x$ and $f=V_z-\E V_z$. For every smooth compactly supported $g$,
+\begin{equation}\label{eq:boch}
+ \E\|D_x^2g\|_{\rm F}^2+
+ \E D^2V[(\nabla g,-1),(\nabla g,-1)]
+ =r''(z)+\E(Lg-f)^2 .
+\end{equation}
+Here the Frobenius norm uses all entries. Indeed, integration by parts, commuting each derivative past $L$, gives
+$\E(Lg)^2=\E\|D_x^2g\|_{\rm F}^2+\E D_x^2V[\nabla g,\nabla g]$.
+Also $\E f Lg=\E\langle\nabla V_z,\nabla g\rangle$ and $r''=\E V_{zz}-\E f^2$. Differentiation under the integral is valid by the Hessian bounds and Gaussian decay on compact height intervals.
+
+The range of $L$ on these tests is dense in centered $L^2(\mu_z)$. Indeed an orthogonal function $h$ solves $\operatorname{div}_x(e^{-V}\nabla h)=0$ in distributions, so is smooth by interior elliptic regularity. Testing by $h$ times a squared smooth cutoff equal to one on the ball of radius $m$, supported in the ball of radius $2m$ and with cutoff gradient bounded by $C/m$, gives
+$\int_{|x|\le m}|\nabla h|^2d\mu_z\lesssim m^{-2}\E h^2$. Thus $h$ is constant.
+
+Take $Lg_j\to f$ in $L^2(\mu_z)$. By \eqref{eq:kls}, \eqref{eq:cond}, convexity and \eqref{eq:boch},
+\[
+ \limsup_j \E|\nabla g_j-\E\nabla g_j|^2
+ \lesssim (1+r(z))^2 r''(z).
+\]
+For a smooth bounded spatial test $b$ with bounded derivatives, differentiation gives
+\[
+ \frac{d}{dz}\int b\,d\bar\mu_z
+ =-\E[b(X-m_z)f]-m'_z\cdot\E\nabla b(X-m_z).
+\]
+Since $m'_z=-\E[Xf]=-\lim_j\E\nabla g_j$, integration by parts and Cauchy--Schwarz bound the absolute derivative by
+$C(1+r(z))\sqrt{r''(z)}\,\|\nabla b\|_{L^2(\bar\mu_z)}$. The same computation for time-dependent tests adds their time derivative, so \eqref{eq:speed} proves the claim.
+\end{proof}
+
+Set $v=(m_1-m_{-1})/2$, let $Y=X-vZ$ and let $\rho_z$ denote its law given $Z=z$. By \eqref{eq:cond}, $|v|\lesssim1$. We claim
+\begin{equation}\label{eq:two}
+ \sup_{|z|\le1} W_2^2(\rho_z,\mu_0)\lesssim d,\qquad
+ \int_{|z|>2}p(z) W_2^2(\rho_z,\mu_0)\,dz\lesssim d .
+\end{equation}
+For the first estimate couple $\mu_{-1},\mu_1$ by optimal transport. For $|z|\le1$ the interpolation with weights $(1-z)/2,(1+z)/2$ has mean $(m_1+m_{-1})/2+zv$. Its density relative to $\mu_z$ is bounded above by $1+O(d)$ by \eqref{eq:interp}, convexity of $V$ and \eqref{eq:middle}. This density ratio has variance $O(d)$ since its mean is one. Testing against centered unit linear forms and using \eqref{eq:cond} shows that the interpolated mean differs from $m_z$ by $O(\sqrt d)$ in Euclidean norm. Subtract the estimate at zero. For the centered part, Lemma~\ref{lem:velocity}, Cauchy--Schwarz and \eqref{eq:middle} give a squared cost $O(d)$.
+
+For $t>2$ put $w(z)=1+r'(z)-r'(0)$ on $[0,t]$. Then
+\[
+ \left(\int_0^t\sqrt{r''(z)}\,dz\right)^2
+ \le \int_0^t w(z)\,dz\int_0^t\frac{r''(z)}{w(z)}\,dz
+ \lesssim (t+r(t))\log w(t).
+\]
+By \eqref{eq:far} and convexity $t\lesssim r(t)$ and $r'(t)>0$. Lemma~\ref{lem:velocity} and the mean bound \eqref{eq:cond} now bound the positive tail integral in \eqref{eq:two} by a constant times
+\[
+ \int_2^\infty e^{-r(t)}(1+r(t))^3(1+r'(t))\,dt .
+\]
+This is exponentially small in $1/\sigma$ by \eqref{eq:far} for the first term and substitution for the second. Reflect $Z$ for the negative tail.
+
+\section{A density constraint and vertical redistribution}
+
+We first show that for the preceding smooth law
+\begin{equation}\label{eq:prod}
+ W_2^2(\Law(Y,Z),\mu_0\otimes U)\lesssim d.
+\end{equation}
+The missing range $1<|z|\le2$ in \eqref{eq:two} includes the ends of the comparison interval. To handle it, allow the receiving law to vary with the height.
+
+For $|z|\le2$ minimize over probabilities
+\[
+ D_z=\min_{\nu\le M_z\mu_0}W_2(\rho_z,\nu),\qquad M_z=\frac{H^2}{p(0)p(z)} .
+\]
+The feasible set is nonempty and compact in $W_2$ by domination and uniform integrability of second moments. The minimizing plan and its second marginal $\nu_z$ are unique. A mixture of two minimizing plans would be optimal for its own second marginal, so would be induced by a map by absolute continuity of $\rho_z$. This forces the two plans to agree. The plans depend continuously on $z$ on this interval. Indeed $\rho_z$ varies continuously in $W_2$ by Gaussian domination. As $z_j\to z$ the feasible marginals are uniformly dominated by a fixed multiple of $\mu_0$, and any limit of feasible marginals is feasible at $z$. Conversely every feasible marginal at $z$ can be approximated by feasible ones at $z_j$ by mixing in a vanishing proportion of $\mu_0$ if the constraint tightens. If $M_z=1$ use $\mu_0$ itself. Compactness and uniqueness then give the asserted continuity.
+
+Write $W(y,z)=V(y+vz,z)$ for the convex potential in the sheared coordinates. If $(A,B)$ is a minimizing pair, the two Lebesgue densities at $y$ are bounded respectively by
+\[
+ \frac{e^{-W(y,z)}}{p(z)},\qquad \frac{M_z e^{-W(y,0)}}{p(0)} .
+\]
+By \eqref{eq:interp} and convexity of $W$ the law of $(A+B)/2$ is dominated by
+\[
+ p(z/2)\sqrt{\frac{M_z}{p(z)p(0)}}\,\rho_{z/2}\le M_z\rho_{z/2}.
+\]
+Send this midpoint by the map transporting $\rho_{z/2}$ optimally to $\mu_0$. The resulting law is again feasible for the original minimum. By the triangle inequality in $L^2$,
+\[
+ D_z\le \tfrac12 D_z+\sqrt{M_z}\,W_2(\rho_{z/2},\mu_0).
+\]
+Thus $D_z^2\lesssim M_z d$ by \eqref{eq:two}. Since $p(z)M_z=H^2/p(0)\lesssim1$, the integrated squared cost over $[-2,2]$ is $O(d)$. Outside this range take $\nu_z=\mu_0$ and the unconstrained optimal coupling, which also varies measurably by uniqueness. Its integrated cost is $O(d)$ by \eqref{eq:two}.
+
+Move the height by $S$ from \eqref{eq:quant} in the same coupling. At total squared cost $O(d)$ we have reached a law $\lambda$ with height $U$ and horizontal conditionals $\nu_{S^{-1}(u)}$ at interior height $u$. Take jointly measurable densities $f_z=d\nu_z/d\mu_0$ by disintegration. For any interval $J$ of source heights put
+\[
+ G_J(x)=\int_J p(z)(f_z(x)-1)\,dz .
+\]
+Since $\int f_z f_y\,d\mu_0\le\min(M_z,M_y)$, expanding the square and applying \eqref{eq:twodensity} yields
+\begin{equation}\label{eq:g}
+ \|G_J\|_{L^2(\mu_0)}^2\lesssim d .
+\end{equation}
+Indeed one may first use Tonelli for the nonnegative products and then subtract the squared mean. The estimate is uniform in $J$.
+
+The horizontal marginal of $\lambda$ is $g\mu_0$, where $g=1+G_{\R}$. For almost every $x$ under this marginal, the conditional law of the height has a density and its distribution function on $(-R,R)$ is
+\[
+ H_x(u)=\frac{F_U(u)+G_{(-\infty,S^{-1}(u)]}(x)}{g(x)}
+\]
+with $F_U$ the uniform distribution function. The squared cost of sending this conditional law increasingly to $U$ is exactly
+\[
+ (2R)^2\int (H_x-F_U)^2\,dU .
+\]
+In fact the quantile map gives this formula with integrator $dH_x$. Subtract the two integrals and use the zero endpoint values of $(H_x-F_U)^3/3$. When $g(x)\ge1/2$,
+\[
+ g(x)|H_x(u)-F_U(u)|^2
+ \le4|G_{(-\infty,S^{-1}(u)]}(x)|^2+4|g(x)-1|^2 .
+\]
+Integrate using \eqref{eq:g}. On $g<1/2$ use the interval diameter and $\int_{g<1/2}g\,d\mu_0\lesssim\|g-1\|_2^2$. This vertical redistribution therefore costs $O(d)$ and gives the product $g\mu_0\otimes U$.
+
+Finally,
+\[
+ W_2^2(\mu_0,g\mu_0)\le4C_P(\mu_0)\|g-1\|_{L^2(\mu_0)}^2\lesssim d .
+\]
+Indeed take $\alpha_t=(1-\theta)\mu_0+\theta g\mu_0$ for $\theta=1-(1-t)^2$ on $[0,1]$. All second moments are finite by construction. In the time derivative of the expectation of a test $\psi$, the term from the measure derivative has absolute value bounded by
+\[
+ \theta'\sqrt{C_P(\mu_0)}\,\|g-1\|_{L^2(\mu_0)}\|\nabla\psi\|_{L^2(\mu_0)}
+ \le 2\sqrt{C_P(\mu_0)}\,\|g-1\|_{L^2(\mu_0)}\|\nabla\psi\|_{L^2(\alpha_t)} .
+\]
+Apply \eqref{eq:speed}, \eqref{eq:kls} and \eqref{eq:cond}. The triangle inequality proves \eqref{eq:prod}.
+
+To remove the shear, use $\E[YZ]=-v$ by isotropy. In an optimal coupling in \eqref{eq:prod} with target $(Y_0,U_0)$ the target cross moment vanishes. For any unit vector $u$,
+\[
+ |u^\top v|\le
+ \|u^\top(Y-Y_0)\|_2\|Z\|_2+
+ \|u^\top Y_0\|_2\|Z-U_0\|_2\lesssim\sqrt d
+\]
+by \eqref{eq:cond}. Thus replacing $Y$ by $X$ costs $O(d)$. Projecting onto the horizontal block and using the triangle inequality gives
+\begin{equation}\label{eq:one}
+ W_2^2(\Law(X,Z),\Law(X)\otimes U)\lesssim d .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:split}]
+For $d$ bounded away from zero, \eqref{eq:one} follows by keeping $X$ and resampling $Z$ independently at cost two. When there are no horizontal coordinates use \eqref{eq:quant}.
+
+To remove the smoothness assumptions convolve the initial joint law with a centered Gaussian of covariance $\epsilon I$, multiply the density by $\exp(-\epsilon |(x,z)|^2/2)$ and normalize. The Hessian of the negative log density lies between $\epsilon I$ and $(\epsilon+\epsilon^{-1})I$, by log concavity of the convolution and differentiation of the Gaussian kernel. Indeed the Hessian from the convolution is $\epsilon^{-1}I$ minus $\epsilon^{-2}$ times a conditional covariance. The normalization tends to one, and the laws converge with second moments by dominated convergence, using a common realization of the added Gaussian as $\sqrt{\epsilon}$ times a fixed random vector. The axial density of each approximation is bounded above by $H$ divided by the normalization, since convolution in the scalar coordinate cannot increase the supremum. Its supremum converges to $H$, since any smaller bound along a subsequence would pass to the weak limit on open intervals.
+
+Center the approximating laws. Normalize the last coordinate to variance one, subtract the linear regression on that coordinate from the horizontal block and whiten the residual covariance. These affine changes converge to the identity, preserve two-sided positive Hessian bounds with possibly different constants, and change the axial density supremum only by a factor tending to one. Pass to the limit in \eqref{eq:one} using convergence in $W_2$. This argument includes $d=0$.
+
+Use \eqref{eq:one} separately for each $Z_i$, taking all other variables as the horizontal block. Theorem~\ref{th:prod} gives \eqref{eq:height}. Lemma~\ref{lem:four} gives \eqref{eq:four}.
+\end{proof}
+
+\section{Sharpness for prescribed directions}\label{sec:sharp}
+
+Let $Y_1,Y_2$ be independent with law $U$ and put $X=-sY_1+cY_2$, $Z=cY_1+sY_2$ with $s>0$ small and $c=\sqrt{1-s^2}$. By convolution and the uniform moments,
+\[
+ d(Z)=s^2,\qquad
+ \E Z^4-9/5=\tfrac{12}{5}c^2s^2,\qquad
+ \E[XZ^3]=\tfrac65 cs(c^2-s^2).
+\]
+Every target in Theorem~\ref{th:split} selecting $Z$ alone or selecting both coordinates has zero such mixed moment. The polynomial $xz^3$ has bounded Lipschitz constant on the common bounding square $[-2R,2R]^2$. Therefore every coupling incurs squared cost at least a constant times $s^2$. Independent products give the same orders with costs and deficits added, proving sharpness in the specified frame.
+
+For comparison, consider couplings of $(X,Z)$ to $(X',Z)$ in which $X'$ has the law of $X$ and is independent of $Z$. On $\{Z>R\}$ we have $Y_2>0$ and $X\ge -Rs$. This event has probability at least a constant times $s$, by restricting to $Y_1>R(1-s/4)$ and $Y_2>3R/4$. Yet $X'<-R/2$ has probability bounded away from zero independently of this event. Thus such a coupling costs at least a constant times $s$, whereas unrestricted transport to $\Law(X)\otimes\Law(Z)$ costs $O(s^2)$ by \eqref{eq:one} and projection. The same obstruction occurs if one requires the new horizontal coordinate to be independent of the original height while replacing the height by a uniform one.
+
+\section{The entropy estimates}\label{sec:entstart}
+We return to the even isotropic law $\mu$ and the notation of Theorem~\ref{th:main}. From here on some letters of the preceding sections, among them $d$, $F$, $H$, $J$, $M$, $P$, $S$, $W$ and $Z$, get a new meaning. The proof of the $q^{1/3}$ estimate is independent of the preceding product results and of \cite{SZ}.
+
+The two upper estimates follow from explicit comparison densities. Assume $q>0$ and write $B=[-\sqrt3,\sqrt3]^n$. For $t>0$ the integral of $\exp(-\operatorname{dist}(x,B)^2/t^2)$ is $(2\sqrt3+\sqrt\pi\,t)^n$ by factorization. Under $\mu$ the expected squared distance to $B$ is at most $nq$. Nonnegativity of relative entropy against the normalized density therefore gives
+\[
+ h(\mu)/n\le\log(2\sqrt3+\sqrt\pi\,t)+q/t^2.
+\]
+Take $t=q^{1/3}$. At $q=0$ the measures coincide.
+
+For a coordinate $X_i$ let $a_i=1/(2p_i(0))$. Since $a_i\le R$ by \eqref{eq:scalar}, for $|x|>R$ one has $x^2-a_i^2\ge 2R(|x|-R)$. Applying \eqref{eq:scalar} to each coordinate gives
+\[
+ 2R\sum_i\E(|X_i|-R)_+\le n\eta .
+\]
+Comparison with the probability density proportional to $\exp(-\sum_i(|x_i|-R)_+/t)$ yields $h(\mu)/n\le\log(2R+2t)+\eta/(2Rt)$. Take $t=\sqrt{\eta}$ for $\eta>0$ and pass to $t=0$ by a limit otherwise. Lemma~\ref{lem:four} gives $\eta\lesssim\varepsilon$. For the lower bounds, Theorem~\ref{th:split} applied to all coordinates gives $q\lesssim\eta$, while independent coupling gives $q\le2$. Since $q^{2/3}\log^{3/2}(e+1/q)\lesssim q^{1/3}$ on this range as well, it remains to prove \eqref{eq:short} and sharpness.
+
+Kipp and Milman \cite[Section 3]{KM} bound the Gaussian derivatives of the Jacobian and its logarithm. We give the test calculation below, including a test that controls the fourth moment of the large eigenvalues by the distance between two Jacobians. We stay in isotropic coordinates, where the expectation of the matrix logarithm need not be a multiple of the identity.
+
+\subsection{Gaussian transport and three derivative estimates}
+
+Keep the hypotheses of Theorem~\ref{th:main} and suppose additionally that $\mu$ has density $e^{-V}$ with $V$ smooth, even and
+\begin{equation}\label{eq:condition}
+ 0<\alpha I\preceq D^2 V\preceq \alpha' I,\qquad \alpha'<\infty .
+\end{equation}
+The constants in our estimates are independent of $\alpha,\alpha'$ and $n$. We use $\lesssim$ for an inequality up to an absolute positive constant. A subscript allows dependence on the indicated parameter.
+
+Let $G$ have standard Gaussian law $\gamma_n$ and let $T=\nabla\phi$ be the optimal gradient transport from $\gamma_n$ to $\mu$. Write $J=DT$ and put
+\[
+ c_0=\sqrt{6/\pi},\qquad S=(\log c_0)I-\log J,\qquad j(s)=c_0 e^{-s}.
+\]
+By uniqueness $T$ is odd. We use the regularity results and Caffarelli's contraction theorem \cite{Caf}, as recalled in \cite[\S 2, (2.2)]{KM}. The map is smooth, and $J$ and $J^{-1}$ are bounded for each law satisfying \eqref{eq:condition}. Define
+\[
+ u_0(x)=c_0\int_0^x e^{-t^2/2}\,dt,\qquad
+ T_0(G)_i=u_0(G_i),\qquad Q=\operatorname{diag}(G_i^2/2).
+\]
+The function $u_0$ maps the standard Gaussian increasingly to the variance-one uniform interval. Thus $T_0$ is the optimal gradient transport to $U_n$, and $J_0=DT_0=j(Q)$, $J=j(S)$ by spectral calculus.
+
+Use $\trn=\tr/n$. For random matrices we set $\ip{A}{B}=\E\trn(A^{\mathsf T} B)$ and $\norm{A}^2=\ip A A$. We use the same convention for vectors and derivative arrays, summing over all indices and dividing by $n$ once. A scalar function applied to a vector acts coordinatewise. Operator norms of matrices are unnormalized. In particular,
+\begin{equation}\label{eq:iso}
+ 0\prec \E J\preceq I,\qquad \E[J^2]\succeq I .
+\end{equation}
+Indeed $\E J=\E[T(G)G^{\mathsf T}]$ by Gaussian integration by parts, and isotropy bounds the operator norm by one. Gaussian Poincar\'e on each component in any fixed direction gives the second inequality.
+
+\begin{lemma}\label{lem:kinetic}
+Put $\kappa=\norm{J-J_0}^2$. Then
+\begin{align}
+ \norm{\nabla S}^2&\le1,\qquad
+ 3\norm{\nabla J}^2\le\norm J^2,\label{eq:kinetic}\\
+ \E\trn\big(J^4\one_{\{J>8\}}\big)&\lesssim\kappa .\label{eq:tail}
+\end{align}
+Matrix indicators denote spectral projections.
+\end{lemma}
+
+\begin{proof}
+The transport identity \cite[(2.6)--(2.9) and Remark 2.3]{KM} is
+\[
+ I=J D^2 V(T)J+\mathcal Q+\nabla^*(J^{-1}\nabla J),\qquad
+ \mathcal Q_{ij}=\tr(J^{-1}\partial_i J\,J^{-1}\partial_j J).
+\]
+Here $\nabla^*$ is the Gaussian adjoint and the inverse acts on the derivative index. The trace in $\mathcal Q$ is ordinary. To justify the tests, first pair with $I$ times a squared smooth cutoff on the ball of radius $2N$ equal to one on the ball of radius $N$ and of gradient bounded by $2/N$. In view of the bounds on $J,J^{-1}$, $\tr\mathcal Q$ dominates a positive multiple of the squared Frobenius norm of $\nabla J$. For each fixed smooth law the differentiated cutoff term is absorbed by half the cutoff integral of $\tr\mathcal Q$ and a constant times $N^{-2}$. This proves $\nabla J\in L^2(\gamma_n)$. In the following tests the boundary terms tend to zero by Cauchy--Schwarz, as in \cite[Appendix A.1]{KM}.
+
+At a point choose an orthonormal eigenbasis for $J$. Use $a,b,c$ for its eigenvalues on the three ordered indices $i,j,k$ of $\Theta_{ijk}=\partial_kJ_{ij}$. Derivatives are evaluated before changing basis. The tensor $\Theta$ is fully symmetric. Take a nonnegative $C^1$ function $f$ on $(0,\infty)$, write $g(y)=yf(y)$ and put $f[a,b]=(f(a)-f(b))/(a-b)$ with $f[a,a]=f'(a)$. Use the same convention for other functions. Testing with $f(J)$ gives
+\begin{equation}\label{eq:test}
+ \E\trn f(J)\ge
+ \frac1n\E\sum_{i,j,k}
+ \left(\frac{f(a)}{bc}+\frac{f[a,b]}c\right)\Theta_{ijk}^2
+ =\frac1n\E\sum_{i,j,k}\frac{g[a,b]}{bc}\Theta_{ijk}^2 .
+\end{equation}
+The two terms come from $\mathcal Q$ and the derivative of $f(J)$, since the matrix derivative multiplies entry $ij$ by $f[a,b]$. This formula follows for polynomials by the product rule and for $C^1$ functions by approximating their derivatives uniformly on the fixed spectral interval and integrating. The omitted target term is nonnegative.
+
+For convex $g$ we get a lower bound on the last sum in \eqref{eq:test} by replacing the denominator $bc$ by $ab$. Indeed, averaging the difference under $a\leftrightarrow c$ gives
+\[
+ \frac{(a-c)(g[a,b]-g[c,b])}{2abc}\ge0 .
+\]
+If $\psi'(y)^2\le g'(y)/y^2$, Cauchy--Schwarz on the interval between $a$ and $b$ yields
+\[
+ \psi[a,b]^2\le g[a,b]/(ab),
+\]
+since the average of $y^{-2}$ on that interval is $1/(ab)$. Thus $\norm{\nabla\psi(J)}^2\le\E\trn f(J)$. For $\psi=\log y$ and $\psi=y$ take $g=y$ and $g=y^3/3$, respectively. These give \eqref{eq:kinetic}, the two estimates of \cite[(3.2)--(3.3)]{KM}.
+
+For $Y=(J^2-16I)_+$ take $\psi(y)=(y^2-16)_+$ and $g(y)=\frac45(y^5-4^5)_+$. The inequality follows by smooth approximation, for instance by replacing $\one_{\{y>4\}}$ in $\psi'=2y\one_{\{y>4\}}$ by a smooth increasing cutoff rising from zero to one on $[4,4+\epsilon]$, setting $g'=y^2(\psi')^2$, and integrating both from zero. Use lower semicontinuity of the gradient norm. By \eqref{eq:iso}, $\E\one_{\{J>4\}}\preceq I/4$. For each pair of unit vectors $v,w$, insert the spectral projection on $v$ in $\E v^{\mathsf T}Yw$. Cauchy--Schwarz gives $|(\E Y)w|^2\le \E|Yw|^2/4$ after taking the supremum over $v$. The even Gaussian Poincar\'e inequality $\E|f-\E f|^2\le\frac12\E|\nabla f|^2$, valid for even $f$ by Hermite expansion, now gives
+\[
+ \tfrac32\norm Y^2\le\norm{\nabla Y}^2
+ \le\tfrac45\E\trn(J^4\one_{\{J>4\}}).
+\]
+On $y>4$, $y^4\le\tfrac32(y^2-16)^2+3\cdot16^2$. Substitution absorbs the term with $\norm Y^2$. Moreover
+$\E\trn\one_{\{J>4\}}\le\kappa/(4-c_0)^2$
+by computing the squared difference in an eigenbasis of $J$, since $J_0\preceq c_0 I$. Above 8 the square of $y^2-16$ dominates a fixed multiple of $y^4$. This proves \eqref{eq:tail}.
+\end{proof}
+
+\section{A comparison on the Gaussian source}\label{sec:shortfall}
+
+We turn to the one-sided estimate \eqref{eq:short}. We retain the smoothness and Hessian bounds of \eqref{eq:condition} until the final approximation in Section 10. Write
+\[
+ W=T-T_0,\qquad d=\tfrac12\log12-h(\mu)/n,\qquad
+ \rho=\norm{S-Q-\E(S-Q)} .
+\]
+We first compare the two gradient transports on the same input. We then use a scalar function of their matrix logarithms chosen to cancel the linear term in the entropy comparison. A second test, used simultaneously with the first one, controls the large eigenvalues of $S$.
+
+\begin{lemma}\label{lem:gap}
+For $q>0$ we have
+\[
+ \norm W^2\lesssim q^{2/3}/\sqrt{\log(e+1/q)} .
+\]
+\end{lemma}
+\begin{proof}
+We may take $q$ sufficiently small since $\norm W\le2$. Couple $T(G)$ optimally with $Y$ of law $U_n$ so $\norm{T-Y}^2=q$. This is possible by conditioning on $T(G)$. Put $G'=T_0^{-1}(Y)$, again standard Gaussian. Let $A$ be an antiderivative of $u_0$. The correlation gap
+\[
+ D_0=\ip{G'-G}{Y}
+ =\frac1n\sum_i \E\big[A(G_i)-A(G_i')-u_0(G_i')(G_i-G_i')\big]
+\]
+is nonnegative by convexity. Optimality of $T$ maximizes correlation with the source. Hence
+\[
+ D_0\le\ip{G'-G}{Y-T}\le\sqrt q\,\norm{G'-G}.
+\]
+Choose $b>1$ by $r=e^{-b}=q^{1/3}\sqrt b$, so $b\asymp\log(e+1/q)$. Denote truncation to $[-\sqrt{2b},\sqrt{2b}]$ by a bar. Then
+\[
+ A(x)-A(y)-u_0(y)(x-y)=\int_y^x(x-t)u_0'(t)\,dt
+ \ge \tfrac12 c_0r(\bar x-\bar y)^2
+\]
+by restriction to the truncated segment. The mean squared truncation error of a standard Gaussian is at most
+$Cr\int_0^\infty v^2e^{-\sqrt{2b}v}dv\lesssim r b^{-3/2}$. Thus
+\[
+ \norm{G'-G}^2\lesssim D_0/r+r b^{-3/2},\qquad
+ D_0\lesssim q/r+\sqrt{qr}\,b^{-3/4}\lesssim q^{2/3}/\sqrt b.
+\]
+The same scalar integral is at least $(u_0(x)-u_0(y))^2/(2c_0)$, by using $|x-t|\ge |u_0(x)-u_0(t)|/c_0$ on the segment. Consequently $\norm{Y-T_0}^2\le2c_0 D_0$ and the triangle inequality finishes the proof.
+\end{proof}
+
+At each $G$ let $v_i$ be orthonormal eigenvectors of $S$ with eigenvalues $s_i$ and put $u_j=G_j^2/2$. Define
+\[
+ \Ep f(s,u)=\frac1n\E\sum_{i,j}|\ip{v_i}{e_j}_{\R^n}|^2 f(s_i,u_j).
+\]
+Equivalently one can sum using spectral projections on each eigenspace. This probability has second marginal $e^{-u}/\sqrt{\pi u}$ on $u>0$. For Borel functions $a,b$ with square-integrable $a(S),b(Q)$ we have
+\begin{equation}\label{eq:pair}
+ \norm{a(S)-b(Q)}^2=\Ep(a(s)-b(u))^2
+\end{equation}
+by expanding the traces. In particular
+\begin{equation}\label{eq:overlap}
+ \kappa=\Ep(j(s)-j(u))^2,\qquad d=\Ep(s-u),
+\end{equation}
+where the second identity follows by entropy change of variables for $T,T_0$.
+
+\section{Two tests of the transport equation}\label{sec:two}
+
+Define on the real line
+\[
+ t(s)=c_0\int_0^1e^{-sv^2}dv,\qquad
+ k(s)=c_0\int_0^1\frac{e^{-sv^2}}{1+v^2}dv,
+\]
+\[
+ F=k^2/3,\qquad M=F-F',\qquad P(s)=\int_0^s\sqrt{M(v)}\,dv,
+ \qquad D=P(S)-P(Q).
+\]
+Multiplying the integrals for $k$ shows that $F,M$ are positive mixtures of decreasing exponentials with rates in $[0,2]$. As $s\to+\infty$, substitution of $\sqrt s\,v$ and dominated convergence give
+\[
+ k(s)\sim\sqrt{3/(2s)},\quad k'(s)\sim-k(s)/(2s),\quad k''(s)=O(s^{-5/2}),
+ \quad M(s)\sim1/(2s),\quad M'(s)\sim-1/(2s^2).
+\]
+In particular $P(s)\sim\sqrt{2s}$ at positive infinity. For $s\le0$ we have $e^{-s}\lesssim M(s)\lesssim e^{-2s}$ by the mixture, retaining the rates above one for the lower bound. Thus $P$ maps onto the line and $P(s)^2\lesssim 1+s_++j(s)^2$.
+
+In the next estimate the positive part is spectral and the derivative of the resulting matrix field is weak.
+
+\begin{lemma}\label{lem:two}
+There are absolute $a_0,c,c_1,C>0$ such that for $a\ge a_0$ and $Z=(S-2aI)_+$,
+\begin{equation}\label{eq:cal}
+ 2d+\norm{\nabla D}^2+(c/a)\norm{\nabla Z}^2
+ \le \tfrac43\norm D^2+C\kappa+C e^{-c_1 a}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $M_a(s)=\max(M(s),M(a))$ and
+$F_a(s)=\int_0^\infty e^{-v}M_a(s+v)\,dv$. Thus $F_a-F_a'=M_a$. The same integral with $M$ gives $F$ by integration by parts. In \eqref{eq:test} take $f(y)=F_a(\log(c_0/y))$. The derivative of $yf(y)$ is $M_a(\log(c_0/y))$, nondecreasing in $y$. Also
+\[
+ P'(s)^2+(c/a)\one_{\{s>2a\}}\le M_a(s)
+\]
+since $M(a)-M(2a)\gtrsim1/a$. The divided difference argument following \eqref{eq:test} applies to a vector of two functions, by Cauchy--Schwarz for the Euclidean norm of their averaged derivative. Apply it to $P(s)$ and $\sqrt{c/a}(s-2a)_+$ with $s=\log(c_0/y)$. Smoothing the positive part with slope increasing from zero to one on $[2a,2a+\epsilon]$ and using lower semicontinuity yields
+\[
+ \norm{\nabla P(S)}^2+(c/a)\norm{\nabla Z}^2\le\Ep F_a(s).
+\]
+The extra cost is small. We have $0\le F_a(s)-F(s)\le M(a)e^{-(a-s)_+}$. On $s\ge a/2$, $u\le a/4$ one has $P(s)-P(u)\gtrsim\sqrt a$ by integrating $\sqrt M$. Using the exponential tail of $u$ on the remaining part with $u>a/4$ gives
+\begin{equation}\label{eq:excess}
+ \Ep(F_a(s)-F(s))\lesssim a^{-2}\norm D^2+e^{-c_1a}.
+\end{equation}
+
+At $Q$ the unmodified test is exact, since
+$\norm{\nabla P(Q)}^2=\Ep[2u M(u)]=\Ep F(u)$ by Gaussian integration by parts. The choice of $F$ comes from two identities. First, $k'=k-t$ gives $(x-\partial_x)k(x^2/2)=x t(x^2/2)=u_0(x)$. Since $\norm T=\norm{T_0}=1$,
+\[
+ -\norm W^2=2\ip{T_0}{W}=2\ip{k(Q)}{J-J_0}.
+\]
+Second, set $B_u(s)=2s+F(s)+2k(u)j(s)$, holding $u$ fixed in the derivative. For $u=x^2/2$,
+\begin{equation}\label{eq:calibration}
+ 2P'(u)(-\partial_x^2+x\partial_x)P(x^2/2)
+ =2(2u-1)M(u)-2u M'(u)=B_u'(u).
+\end{equation}
+Indeed $2s t'=j-t$ by integration in $v$, and $2jk+2s t^2=3$ since its derivative is $-2jt+2t^2+2t(j-t)=0$ and $2j(0)k(0)=3$. Together with $3M=2kt-k^2$ this gives, with all functions evaluated at $u$,
+\[
+ 3\big[2(2u-1)M-2uM'-B_u'(u)\big]=4ut^2+4jk-6=0,
+\]
+which is the last equality.
+
+Subtract the equality at $Q$ from the estimate at $S$ and expand the gradient square. Integration by parts in the cross term using \eqref{eq:calibration} and the identity for $\norm W^2$ now gives
+\begin{align*}
+ 2d+\norm{\nabla D}^2+(c/a)\norm{\nabla Z}^2
+ &\le \norm W^2+\Ep(F_a(s)-F(s))\\
+ &\quad+\Ep\left[B_u(s)-B_u(u)-
+ \frac{B_u'(u)}{P'(u)}(P(s)-P(u))\right].
+\end{align*}
+
+We claim the expression in square brackets is at most
+\begin{equation}\label{eq:scalarcost}
+ \tfrac54(P(s)-P(u))^2+C(j(s)-j(u))^2 .
+\end{equation}
+Let $\sigma=P^{-1}$. The second derivative of $B_u\circ\sigma$ at $P(s)$ tends to 2 as $s\to+\infty$, uniformly in $u\ge0$, and is bounded above globally. Indeed
+\[
+ (b\circ\sigma)''(P(s))=\frac{b''(s)}{M(s)}
+   -\frac{b'(s)M'(s)}{2M(s)^2}.
+\]
+The asymptotics above give limits $1,0,0$ for $b(s)=s,F(s),j(s)$ respectively, and $k(u)\le k(0)$. For $s\le0$ use $|F'|+|F''|+|M'|\lesssim M$ and $M\gtrsim e^{-s}$.
+
+Choose a fixed $b_0>0$ so the second derivative is at most $9/4$ above $P(b_0)$. The integral Taylor remainder is bounded by $9/8$ times the squared $P$ displacement plus a constant times the absolute $P$ displacement times the length of the part of the segment below $P(b_0)$. This length is bounded by $C|j(s)-j(u)|$ since $\sqrt M/j$ is bounded on $(-\infty,b_0]$. Young's inequality proves \eqref{eq:scalarcost}. Finally $\norm W^2\le\kappa$ by Gaussian Poincar\'e. Use \eqref{eq:excess} and enlarge the threshold for $a$ to obtain \eqref{eq:cal}.
+\end{proof}
+
+\section{The mean and the entropy shortfall}
+
+\begin{lemma}\label{lem:smallrank}
+The mean of $D$ satisfies
+\begin{equation}\label{eq:mean}
+ \norm{\E D}^2\le \tfrac18\norm D^2+C(\kappa+\sqrt\kappa\,\rho).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a large absolute $N$, write $F_0=\one_{\{S>N\}}$, $E_0=\one_{\{Q\le N-1\}}$, and set $p=\Prb(G_1^2/2>N-1)\le1/128$. The fixed gap of $j$ on these spectral pairs yields $\norm{F_0 E_0}^2\lesssim_N\kappa$. Splitting any input vector with $E_0$ gives
+\[
+ \E F_0\preceq 2\E(E_0 F_0 E_0)+2pI.
+\]
+For $A=\one_{\{\E F_0>I/32\}}$ this implies $\pi_0=\trn A\lesssim\kappa$ by taking the trace on its range.
+
+We have $\norm{(I-F_0)D E_0}^2\lesssim_N\kappa$ by the bounded ratio $\sqrt M/j$ up to $N$ and \eqref{eq:pair}. Moreover
+\[
+ \norm{(I-A)\E(F_0 D E_0)}^2\le\tfrac1{32}\norm{D E_0}^2,\qquad
+ \norm{\E[D(I-E_0)]}^2\le p\norm{D(I-E_0)}^2 .
+\]
+For the first bound test each column on a unit vector and use Cauchy--Schwarz with $\|(I-A)\E F_0(I-A)\|_{\op}\le1/32$. For the second apply the same argument to rows. Since $\norm{DE_0}^2+\norm{D(I-E_0)}^2=\norm D^2$ and $2(1/32+p)<1/8$, adding the three pieces and using Young's inequality gives
+$\norm{(I-A)\E D}^2\le \norm D^2/8+C\kappa$.
+
+On the range of $A$, the growth estimate on $P$ gives
+\[
+ \norm{A\E D}^2\lesssim \pi_0+\kappa+\trn(A\E S).
+\]
+Indeed $\E P(Q)^2$ is a fixed scalar matrix, $S_-\preceq CJ$, $\E J\preceq I$ and $\norm{AJ}^2\le2\kappa+2c_0^2\pi_0$. Let $A'$ project onto the largest $\operatorname{rank} A$ eigenvalues of $\E S$. Then $\trn(A\E S)\le\trn(A'\E S)$ by expansion in its eigenbasis.
+
+For each such eigenvector $v$ let $\nu$ be the spectral probability averaged over $G$, so $\int b(s)d\nu=\E v^{\mathsf T}b(S)v$. Write $m$ and $\tau^2$ for its mean and variance. The eigenvectors with $m<3$ contribute at most $3\pi_0$ to $\trn(A'\E S)$. If $m\ge3$, then $j^2\le1/2$ on $s\ge m/2$, whereas $\int j^2d\nu\ge1$ by \eqref{eq:iso}. Chebyshev and Cauchy--Schwarz give
+\[
+ \tfrac12\le \frac{2\tau}{m}\left(\int j^4d\nu\right)^{1/2}.
+\]
+The sum of the variances divided by $n$ is
+$\norm{(S-\E S)A'}^2\le 2\rho^2+\pi_0$, since $\E(Q-I/2)^2=I/2$. The corresponding fourth moment sum is $O(\pi_0+\kappa)$ by \eqref{eq:tail}, splitting at 8. Thus
+\[
+ \trn(A'\E S)\lesssim \pi_0+\sqrt{(2\rho^2+\pi_0)(\pi_0+\kappa)}
+ \lesssim\kappa+\sqrt\kappa\,\rho.
+\]
+This proves \eqref{eq:mean}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:short}]
+Assume $d\ge0$. Even Gaussian Poincar\'e and \eqref{eq:mean} imply
+\[
+ \norm{\nabla D}^2\ge 2(\norm D^2-\norm{\E D}^2)
+ \ge\tfrac74\norm D^2-C(\kappa+\sqrt\kappa\,\rho).
+\]
+Use $7/8$ of this bound in \eqref{eq:cal}. With $Z$ as there and
+$H=\norm D^2+\norm{\nabla D}^2+a^{-1}\norm{\nabla Z}^2$ we get
+\begin{equation}\label{eq:energy}
+ d+H\lesssim \kappa+\sqrt\kappa\,\rho+e^{-c_1a}.
+\end{equation}
+For $s\le2a$, $P'(s)\ge\sqrt{M(2a)}\gtrsim a^{-1/2}$. Hence
+$|\min(s,2a)-\min(u,2a)|\lesssim\sqrt a\,|P(s)-P(u)|$.
+By \eqref{eq:pair}, even Gaussian Poincar\'e on $Z$ and the tail of $u$,
+\[
+ \rho^2\le2\norm{S-Z-Q}^2+2\norm{Z-\E Z}^2
+ \lesssim aH+e^{-c_1a}
+\]
+after reducing $c_1$ if necessary. Inserting this in \eqref{eq:energy} and using Young's inequality gives $d+H\lesssim a\kappa+e^{-c_1a}$.
+
+To return to transport distance, observe that each spectral pair contributes nonnegatively to
+\[
+ -\ip D{J-J_0}=\Ep[(P(s)-P(u))(j(u)-j(s))].
+\]
+Fix $K>8$. On $j(s)\le K$ the ratio $|j'|/P'$ is bounded by $C_K$ between $s$ and $u$, since $j(u)\le c_0$ and $P'(s)\sim1/\sqrt{2s}$ at infinity. Thus the product dominates $C_K^{-1}(j(s)-j(u))^2$ there. The complementary contribution to $\kappa$ is at most $C\kappa/K^2$ by \eqref{eq:tail}. Choosing $K$ sufficiently large gives
+\[
+ \kappa\lesssim -\ip D{J-J_0}\le \norm{\nabla^*D}\norm W
+ \le \sqrt H\,\norm W ,
+\]
+where $(\nabla^* D)_i=\sum_j(G_j-\partial_j)D_{ij}$. Indeed Gaussian integration by parts gives
+\[
+ \norm{\nabla^*D}^2=\norm D^2+
+ \frac1n\E\sum_{i,j,k}\partial_kD_{ij}\,\partial_jD_{ik}
+ \le \norm D^2+\norm{\nabla D}^2 .
+\]
+One may first use polynomials and then Gaussian Sobolev approximation by Hermite truncation.
+
+It follows by Young's inequality that
+\[
+ d+H\lesssim a^2\norm W^2+e^{-c_1a}.
+\]
+Take $a=C\log(e+1/q)$ with an absolute constant sufficiently large that $a\ge a_0$ and $e^{-c_1a}\le q$ for $0<q\le2$. This is the full range, since $q\le2$ by independent coupling. Lemma~\ref{lem:gap} proves \eqref{eq:short}. For $q=0$ the laws coincide.
+
+For a general even isotropic log-concave law we approximate as in \cite[Appendix A.2]{KM}. Convolve with a Gaussian of covariance $\epsilon I$, multiply the density by $e^{-\epsilon|x|^2/2}$ and normalize. The Hessian of the negative logarithm of the convolution is between zero and $\epsilon^{-1}I$ by log concavity and differentiation of the Gaussian kernel, which subtracts a positive semidefinite conditional covariance from $\epsilon^{-1}I$. Multiplication adds $\epsilon I$. Whiten each approximation to restore isotropy. This preserves \eqref{eq:condition} with possibly different constants. An integrable full-dimensional even log-concave density is bounded above by $C e^{-c|x|}$ with constants allowed to depend on that law, by convexity along rays from a bounded sublevel of the potential containing the origin in its interior. The convolutions for $\epsilon\le1$ admit a common bound of this form. Thus the densities before whitening converge almost everywhere with convergence of their entropies and second moments by domination, using $|z\log z|\le C'\sqrt z$ for bounded nonnegative $z$. The whitening maps tend to the identity, so entropy and second moment convergence persist. Weak convergence with second moment convergence gives convergence in $W_2$. Passing to the limit proves \eqref{eq:short}.
+\end{proof}
+
+\section{Optimality of both exponents}\label{sec:opt}
+
+Let $0<t<1$ and take the even log-concave density
+\[
+ f_t(y)=\frac{\exp(-(|y|-1)_+/t)}{2(1+t)},\qquad y\in\R .
+\]
+For $Y_t$ with this density write $s_t^2=\E Y_t^2$. Then
+\[
+ s_t^2=\frac{1/3+t+2t^2+2t^3}{1+t},\qquad
+ h(Y_t)=\log(2(1+t))+\frac{t}{1+t}.
+\]
+Indeed $|Y_t|$ is uniform on $[0,1]$ with probability $1/(1+t)$, and otherwise equals $1+tE$ for a unit exponential $E$. Thus $s_t=(1+t+O(t^2))/\sqrt3$ and
+\[
+ h(Y_t/s_t)-\log(2\sqrt3)=t+O(t^2).
+\]
+
+Couple $|Y_t|/s_t$ and the absolute value of a variance-one uniform interval by increasing quantiles, then give both a common independent sign. Up to quantile $1/(1+t)$ the error is at most $|(1+t)/s_t-\sqrt3|=O(t^2)$. On the remaining interval of probability $O(t)$ the uniform variable lies within $O(t)$ of $\sqrt3$, and the conditional squared deviation of $(1+tE)/s_t$ from $\sqrt3$ is $O(t^2)$. The squared distance is therefore $O(t^3)$. Conversely, $E\ge2$ on the exponential branch gives an excess of at least a fixed positive multiple of $t$ above $\sqrt3$ with probability at least a fixed positive multiple of $t$. Thus the squared distance has order $t^3$. Also
+\[
+ \E Y_t^4=\frac{1/5+t+4t^2+12t^3+24t^4+24t^5}{1+t},\qquad
+ \E(Y_t/s_t)^4=\tfrac95+\tfrac{36}5 t^2+O(t^3).
+\]
+The peak density of $Y_t/s_t$ is $s_t/(2(1+t))$, so the deficit \eqref{eq:deficit} of $Y_t/s_t$, which is $\eta$ here, equals $3t^2+O(t^3)$. Thus the absolute entropy difference has order $q^{1/3}$ and order $\sqrt{\eta}\asymp\sqrt{\varepsilon}$ in this example. Independent products preserve these normalized orders.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Caf} L. A. Caffarelli,
+\emph{Monotonicity properties of optimal transportation and the FKG and related inequalities},
+Comm. Math. Phys. \textbf{214} (2000), 547--563. Erratum, \textbf{225} (2002), 449--450.
+\bibitem{FMS} M. Fradelizi and F. Mar\'in Sola,
+\emph{Entropy, slicing problem and functional Mahler's conjecture},
+Indiana Univ. Math. J. \textbf{75} (2026), no. 3, 825--843, \href{https://arxiv.org/abs/2406.07406}{arXiv:2406.07406}.
+\bibitem{Goel} D. Goel,
+\emph{The Sharp Slicing Conjecture for Symmetric Convex Bodies and Its Entropy Form Stand or Fall Together, Equality Cases Included},
+Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25664165}{doi:10.5281/zenodo.25664165}.
+\bibitem{KM}
+C. Kipp and E. Milman,
+\emph{A simple proof of the Slicing Theorem via Gaussian transport},
+preprint (2026), \href{https://arxiv.org/abs/2611.41211}{arXiv:2611.41211}.
+\bibitem{MNT} M. Madiman, P. Nayar and T. Tkocz,
+\emph{Sharp moment-entropy inequalities and capacity bounds for symmetric log-concave distributions},
+IEEE Trans. Inform. Theory \textbf{67} (2021), no. 1, 81--94.
+\bibitem{Marton} K. Marton,
+\emph{Measure concentration for Euclidean distance in the case of dependent random variables},
+Ann. Probab. \textbf{32} (2004), 2526--2544,
+\href{https://arxiv.org/abs/math/0410168}{arXiv:math/0410168}.
+\bibitem{PW} Y. Polyanskiy and Y. Wu,
+\emph{Wasserstein continuity of entropy and outer bounds for interference channels},
+IEEE Trans. Inform. Theory \textbf{62} (2016), no. 7, 3992--4002, \href{https://arxiv.org/abs/1504.04419}{arXiv:1504.04419}.
+\bibitem{SZ} Z. Song and X. Zhang,
+\emph{An $O(1)$ bound for the KLS constant},
+preprint (2026), \href{https://arxiv.org/abs/2610.01447v3}{arXiv:2610.01447v3}.
+\bibitem{Villani} C. Villani,
+\emph{Optimal Transport: Old and New},
+Grundlehren der mathematischen Wissenschaften \textbf{338}, Springer, Berlin, 2009.
+\end{thebibliography}
+\end{document}
