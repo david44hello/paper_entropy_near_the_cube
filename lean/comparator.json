@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "EntropyNearCube.Paper.theorem_1_3",
+    "EntropyNearCube.Paper.theorem_1_2",
+    "EntropyNearCube.Paper.theorem_1_1_upper",
+    "EntropyNearCube.Paper.theorem_1_1_optimality",
+    "EntropyNearCube.Paper.theorem_1_1_shortfall",
+    "EntropyNearCube.Paper.theorem_1_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
