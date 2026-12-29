@@ -14,18 +14,35 @@ Let X be a random vector in ℝⁿ with an even log-concave law μ and covarianc
 
 - `paper/entropy_near_the_cube_v1.pdf`: the paper (v1, 17 pages).
 - `paper/entropy_near_the_cube_v1.tex`: its LaTeX source.
+- `lean/`: Lean 4 formalization of all three numbered main theorems across six checked statements (see [`lean/README.md`](lean/README.md)).
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_entropy_near_the_cube/tree/main/lean
+
+**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
+
+All three numbered main theorems of version 1 of the paper (`Theorem 1.1`, `Theorem 1.2`, and `Theorem 1.3`) are formally proved in Lean 4 across six checked statements: two unconditional (`EntropyNearCube.Paper.theorem_1_1_upper` and `EntropyNearCube.Paper.theorem_1_1_optimality`) and four (`theorem_1_3`, `theorem_1_2`, `theorem_1_1_shortfall`, and `theorem_1_1`) conditional solely on explicit typed textbook and cited-preprint hypotheses (`VillaniBrenier`, `SongZhangThm61`, `VillaniW2Convergence`, `VillaniSectionInputs`, `KippMilmanInputs`, and `GaussianSobolevInputs`). No step of this paper's own deduction is assumed, no custom Lean axioms are introduced, and no computer check is assumed.
+
+Lean 4 and nanoda checked the proofs, and `lake comparator` matched all six theorems to their formal statements in `lean/RegistryChallenge.lean`. All proofs use only Lean's three standard axioms. See [the Lean README](lean/README.md), [the proof guide](lean/WHAT_TO_READ.md), and [the claim map](lean/CLAIM_MAP.tsv) for full details.
+
+Theorem numbers as in version 1 of the paper.
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_entropy_near_the_cube/
 
 ## License
 
-- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The paper (`paper/`) and our new Lean 4 formalization and documentation (`lean/`): Copyright (C) Dave Goel 2026–now. All rights reserved. See [`LICENSE`](LICENSE).
+- Third-party adapted files under `lean/EntropyNearCube/External/Brunn` (Apache 2.0, see [`NOTICE`](NOTICE) and [`lean/THIRD_PARTY.md`](lean/THIRD_PARTY.md)) and external dependencies (Lean 4 and Mathlib) retain their original licenses.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 23:25:21 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981756** (`2026-12-26 23:49:34 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_entropy_near_the_cube/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_entropy_near_the_cube/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 23:25:21 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981756** (`2026-12-26 23:49:34 UTC`)
+- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_entropy_near_the_cube/blob/main/timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_entropy_near_the_cube/blob/main/timestamps/lean_v1/SHA256SUMS.txt) (39 files: Lean 4 formalization) | RFC 3161 (DigiCert): `2026-12-29 07:14:54 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-29 07:14 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
