@@ -65,13 +65,13 @@ def matPartialDeriv {n : ℕ} (A : Vec n → Matrix (Fin n) (Fin n) ℝ) (k : Fi
     Matrix (Fin n) (Fin n) ℝ :=
   Matrix.of fun i j => partialDeriv (fun y => A y i j) k x
 
-/-- Loewner positive semidefinite order `A ⪯ B` on `n × n` real matrices:
+/-- Quadratic form comparison `A ⪯ B`, the Loewner order when both matrices are symmetric.
 `vᵀ A v ≤ vᵀ B v` for all `v ∈ Vec n`. -/
 def matLE {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℝ) : Prop :=
   ∀ v : Vec n, ∑ i : Fin n, ∑ j : Fin n, v i * A i j * v j ≤
     ∑ i : Fin n, ∑ j : Fin n, v i * B i j * v j
 
-/-- Probability law on `Vec n` with Lebesgue density `f`. -/
+/-- Measure with density `ENNReal.ofReal ∘ f`. A nonnegative integrable `f` of mass one gives a probability law. -/
 def lawOfDensity {n : ℕ} (f : Vec n → ℝ) : Measure (Vec n) :=
   volume.withDensity (fun x => ENNReal.ofReal (f x))
 
@@ -231,7 +231,7 @@ structure SmoothStrongPotential {n : ℕ} (V : Vec n → ℝ) (α β : ℝ) : Pr
 
 
 
-/-- **Textbook Input 1 (Villani 2009, Theorems 2.12 & 5.10 — Brenier–Knott–Smith–Rüschendorf).**
+/-- **Input 1. Quadratic optimal plan and convex potential (see the reading guide).**
 For any finite-second-moment probability laws `P, M` on `BlockSpace d`, there exist an optimal
 quadratic coupling `π` achieving `w2SqBlock P M` and a proper lower semicontinuous convex
 function `φ : BlockSpace d → EReal` such that `b ∈ ∂φ(a)` for `π`-a.e. `(a, b)`.
@@ -277,16 +277,16 @@ def VillaniW2Convergence : Prop :=
     Tendsto (fun m => ∫ x, eucSqNorm x ∂(μ_seq m)) atTop (𝓝 (∫ x, eucSqNorm x ∂μ)) →
     Tendsto (fun m => w2Sq (μ_seq m) μ) atTop (𝓝 0)
 
-/-- **Textbook Input 3b (Villani 2009, Ch. 5–7; Prokhorov; Gilbarg–Trudinger; Dellacherie–Meyer).**
-Standard optimal-transport, elliptic-PDE, and measure-theoretic background cited in §§4–5:
-(a) Brenier uniqueness (Villani Thm 2.12),
-(b) McCann displacement interpolation density bound (Villani Thm 7.28),
-(c) Benamou–Brenier dynamic speed bound via Hamilton–Jacobi duality (Villani Ch. 5 & 7),
-(d) interior elliptic regularity for `div(e^{-V} ∇h) = 0` (Gilbarg–Trudinger / Evans),
-(e) Prokhorov sequential compactness of dominated probability laws `{ν ≤ M μ₀}`,
-(f) standard Borel Radon–Nikodym disintegration density for a weakly continuous curve of dominated laws. -/
+/-- **Input 3b. Transport and analysis for the horizontal sections (sources in the reading guide).**
+The arguments in §§4–5 use the following assumptions.
+(a) uniqueness of the optimal plan induced by a map for an absolutely continuous source,
+(b) the density bound along displacement interpolation,
+(c) the transport speed bound from Hamilton–Jacobi duality,
+(d) smoothness of distributional solutions of `div(e^{-V} ∇h) = 0`,
+(e) sequential compactness under domination by a fixed multiple of a law with finite second moment,
+(f) a jointly measurable density for a weakly continuous family of dominated laws. -/
 structure VillaniSectionInputs : Prop where
-  /-- Brenier optimal map existence and uniqueness when the source has a density (Villani Thm 2.12). -/
+  /-- Brenier map existence and uniqueness of the optimal plan when the source has a density. -/
   brenier_map :
     ∀ {n : ℕ} (f₀ : Vec n → ℝ) (Q : Measure (Vec n)),
       (∀ x, 0 ≤ f₀ x) → Integrable f₀ volume → (∫ x, f₀ x) = 1 →
@@ -301,7 +301,7 @@ structure VillaniSectionInputs : Prop where
           Integrable (fun z => eucSqNorm (z.1 - z.2)) π →
           (∫ z, eucSqNorm (z.1 - z.2) ∂π) = w2Sq (lawOfDensity f₀) Q →
           π = (lawOfDensity f₀).map (fun x => (x, T x))
-  /-- McCann displacement interpolation density bound (Villani Thm 7.28, paper eq. (4.1)). -/
+  /-- McCann displacement interpolation density bound, also argued in the paper at (4.1). -/
   mccann_interp :
     ∀ {n : ℕ} (f₀ f₁ : Vec n → ℝ) (s : ℝ),
       0 < s → s < 1 →
@@ -317,7 +317,7 @@ structure VillaniSectionInputs : Prop where
         (∀ x, 0 ≤ f_s x) ∧ Integrable f_s volume ∧ (∫ x, f_s x) = 1 ∧
         π.map (fun z => (1 - s) • z.1 + s • z.2) = lawOfDensity f_s ∧
         ∀ᵐ z ∂π, f_s ((1 - s) • z.1 + s • z.2) ≤ f₀ z.1 ^ (1 - s) * f₁ z.2 ^ s
-  /-- Benamou–Brenier / Otto–Villani dynamic speed bound (Villani Ch. 5–7, paper eq. (4.2)). -/
+  /-- Endpoint estimate from the integral identity and test function bound. See also (4.2) in the paper. -/
   speed_bound :
     ∀ {n : ℕ} (ν : ℝ → Measure (Vec n)) (v : ℝ → ℝ) (l b : ℝ),
       l ≤ b → ContinuousOn v (Icc l b) → (∀ t ∈ Icc l b, 0 ≤ v t) →
@@ -334,7 +334,7 @@ structure VillaniSectionInputs : Prop where
             (∫ x, deriv (fun s => ψ (s, x)) t ∂(ν t)) +
             v t * Real.sqrt (∫ x, eucSqNorm (gradVec (fun y => ψ (t, y)) x) ∂(ν t))) →
       Real.sqrt (w2Sq (ν l) (ν b)) ≤ ∫ t in l..b, v t
-  /-- Interior elliptic regularity for `div(e^{-V} ∇h) = 0` (Gilbarg–Trudinger / Evans). -/
+  /-- Interior elliptic regularity for `div(e^{-V} ∇h) = 0` in distributions. -/
   elliptic_reg :
     ∀ {n : ℕ} (V : Vec n → ℝ) (α β : ℝ),
       SmoothStrongPotential V α β →
@@ -347,8 +347,8 @@ structure VillaniSectionInputs : Prop where
           (∀ᵐ x, h_sm x = h x) ∧
           ∀ (φ : Vec n → ℝ), ContDiff ℝ ∞ φ → HasCompactSupport φ →
             (∫ x, eucInner (gradVec h_sm x) (gradVec φ x) * Real.exp (-V x)) = 0
-  /-- Prokhorov sequential compactness on dominated sets `{ν ≤ M μ₀}` (Billingsley / Villani Ch. 6):
-  any sequence of probability measures dominated by `M • μ₀` (where `μ₀` has finite second moment)
+  /-- Sequential compactness from tightness and uniformly integrable second moments.
+  Any sequence of probability measures dominated by `M • μ₀` (where `μ₀` has finite second moment)
   admits a subsequence converging weakly and in second moment to a probability measure `ν ≤ M • μ₀`. -/
   prokhorov_dominated_compact :
     ∀ {n : ℕ} (μ₀ : Measure (Vec n)) (M : ℝ) (ν_seq : ℕ → Measure (Vec n)),
@@ -361,7 +361,7 @@ structure VillaniSectionInputs : Prop where
         Tendsto (fun m => ∫ x, eucSqNorm x ∂(ν_seq (sub m))) atTop
           (𝓝 (∫ x, eucSqNorm x ∂ν))
   /-- Jointly measurable Radon–Nikodym density for a weakly continuous curve of dominated laws
-  (standard Borel disintegration / Radon–Nikodym with parameter, Dellacherie–Meyer). -/
+  with a pointwise bound at every parameter in the stated interval. -/
   dominated_density_disint :
     ∀ {n : ℕ} (μ₀ : Measure (Vec n)) (ν : ℝ → Measure (Vec n)) (M : ℝ → ℝ),
       IsProbabilityMeasure μ₀ →
@@ -408,7 +408,7 @@ def KippMilmanInputs : Prop :=
       -- for any smooth compactly supported symmetric matrix field A,
       -- E[tr(A)] = E[tr(A J D²V(T) J)] + E[tr(A Q_KM)] + E[∑_{i,j,k,l} (∂_k A_{ij}) (J⁻¹)_{kl} (∂_l J_{ij})]
       -- where Q_KM_{ij} = tr(J⁻¹ ∂_i J J⁻¹ ∂_j J) and J⁻¹ acts on the derivative index in ∇*(J⁻¹ ∇J).
-      -- (Lemma 7.1 proves ∇J ∈ L²(γ_n) and extends to bounded C¹ fields by smooth cutoff.)
+      -- Lemma 7.1 proves ∇J ∈ L²(γ_n). Cutoffs and approximation give inequalities for nonnegative C¹ spectral tests.
       ∀ (A : Vec n → Matrix (Fin n) (Fin n) ℝ),
         (∀ i j, ContDiff ℝ ∞ (fun x => A x i j) ∧ HasCompactSupport (fun x => A x i j)) →
         (∀ x, (A x).IsHermitian) →
@@ -424,7 +424,7 @@ def KippMilmanInputs : Prop :=
               matPartialDeriv (jacobianMat T) l x i j
             ∂(stdGaussianMeasure n))
 
-/-- **Textbook Input 5 (Standard Gaussian Sobolev / Hermite inequalities: Bogachev / Bakry–Gentil–Ledoux).**
+/-- **Input 5. Gaussian Sobolev estimates (sources and specializations in the reading guide).**
 Standard Gaussian Poincaré, even Gaussian Poincaré (factor 1/2 from Hermite degree ≥ 2),
 and Gaussian integration by parts / divergence control `‖∇*D‖² ≤ ‖D‖² + ‖∇D‖²`. -/
 structure GaussianSobolevInputs : Prop where

@@ -1573,8 +1573,8 @@ private lemma gaussian_gap_coupling_bound {n : ℕ} (hn : 1 ≤ n)
 /-! ### Main Theorem: Lemma 8.1 (`lem:gap`, Section 8) -/
 
 /-- **Lemma 8.1 (`lem:gap`, Section 8):**
-For any optimal Gaussian transport `T` pushing `γ_n` to `μ` (maximizing correlation with the
-Gaussian source) and `q = W_2²(μ, U_n) / n > 0`,
+For `n ≥ 1`, let `T` transport `γ_n` to a law `μ` of second moment `n`, maximizing correlation.
+If `0 < q = W_2²(μ, U_n) / n ≤ 2`, then
 `(1/n) ∫ |T(x) - T₀(x)|² dγ_n ≤ C * q^{2/3} / √(log(e + 1/q))`. -/
 theorem lemma_8_1 :
     ∃ C : ℝ, 0 < C ∧

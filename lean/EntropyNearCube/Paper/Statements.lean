@@ -52,10 +52,10 @@ theorem theorem_1_2
             C * ∑ i : Fin k, fourthGap f (Fin.natAdd n i)) :=
   Proofs.theorem_1_2_proof hBrenier hSZ hW2Conv hVillani
 
-/-- **Theorem 1.1 (Part: Upper bounds, Section 7): Zero-external-input upper entropy modulus.**
+/-- **Theorem 1.1 (Part: Upper bounds, Section 7): Unconditional upper entropy modulus.**
 For every even isotropic log-concave density `f` on `ℝⁿ` (`n ≥ 1`),
 `ε ≥ 0`, `η ≥ 0`, and `h(μ)/n - (1/2) log 12 ≤ C min(q^{1/3}, √ε, √η)`.
-Uses no external inputs beyond Lean's standard library. -/
+Uses no external literature hypotheses. -/
 theorem theorem_1_1_upper :
     ∃ C : ℝ, 0 < C ∧
       ∀ (n : ℕ) (hn : 1 ≤ n) (f : Vec n → ℝ),
@@ -74,7 +74,7 @@ theorem theorem_1_1_upper :
 For every `n ≥ 1` (in particular `n = 1`), the exponent `1/3` on `q` and the exponent `1/2`
 on `ε` and `η` cannot be replaced by any strictly larger exponents for `|h(μ)/n - (1/2) log 12|`,
 with witnesses having entropy strictly above that of the cube.
-Uses no external inputs beyond Lean's standard library. -/
+Uses no external literature hypotheses. -/
 theorem theorem_1_1_optimality :
     ∀ (n : ℕ) (hn : 1 ≤ n),
       (∀ (α C : ℝ), (1 : ℝ) / 3 < α → 0 < C →

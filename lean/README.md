@@ -23,7 +23,7 @@ Dave Goel · [Paper](https://doi.org/10.5281/zenodo.25670097) · [Repository](ht
 The formalization proves all three numbered main theorems of version 1 (`Theorem 1.1`, `Theorem 1.2`, and `Theorem 1.3`), together with standalone comparison exports for the three principal parts of `Theorem 1.1` (the upper entropy modulus, optimality of both exponents, and the stronger one-sided entropy shortfall bound).
 
 * `theorem_1_1_upper` and `theorem_1_1_optimality` are proved unconditionally with no external literature hypotheses.
-* `theorem_1_3`, `theorem_1_2`, `theorem_1_1_shortfall`, and `theorem_1_1` take explicitly typed textbook and cited-preprint hypotheses listed below. No step of the paper's own deduction is assumed, and there are zero custom Lean axioms.
+* `theorem_1_3`, `theorem_1_2`, `theorem_1_1_shortfall`, and `theorem_1_1` each take one or more of the six literature hypotheses listed below. These inputs are not proved in this repository. The interpolation, speed and divergence estimates are also argued in the paper (§§4 and 10). Lean takes these estimates as hypotheses. There are no custom Lean axioms.
 
 | Paper result | Lean declaration | Scope |
 | --- | --- | --- |
@@ -40,12 +40,12 @@ Each hypothesis is an ordinary Lean proposition passed as an explicit parameter 
 
 | Hypothesis | Precisely what is used |
 | --- | --- |
-| `VillaniBrenier` | Existence of an optimal quadratic coupling and proper lower semicontinuous convex potential with `b ∈ ∂φ(a)` a.e. ([Villani, *Optimal Transport: Old and New*, 2009](https://doi.org/10.1007/978-3-540-71050-9), Theorems 2.12 and 5.10). |
+| `VillaniBrenier` | An optimal quadratic coupling and a proper lower semicontinuous convex potential with `b ∈ ∂φ(a)` almost surely. See [Villani 2009, Theorem 4.1](https://doi.org/10.1007/978-3-540-71050-9) and [Villani 2003, Theorem 2.12(i)](https://doi.org/10.1090/gsm/058). |
 | `SongZhangThm61` | Dimension-free Poincaré inequality for isotropic log-concave probability densities on `ℝⁿ` ([Song and Zhang, *An O(1) bound for the KLS constant*, v3](https://arxiv.org/abs/2610.01447v3), Theorem 6.1). |
 | `VillaniW2Convergence` | Weak convergence plus convergence of second moments implies convergence in `W_2` (Villani 2009, Theorem 6.9). |
-| `VillaniSectionInputs` | Standard transport, elliptic-regularity, and compactness facts for horizontal sections: Brenier map uniqueness (Villani Thm. 2.12), McCann displacement interpolation density bound (Villani Thm. 7.28), Benamou–Brenier dynamic speed bound (Villani Ch. 5 and 7), interior elliptic regularity for `div(e^{-V} ∇h) = 0`, Prokhorov compactness on dominated sets, and measurable disintegration density for weakly continuous dominated curves. |
+| `VillaniSectionInputs` | Uniqueness of the optimal plan induced by a map for a source with a density, the interpolation density and dynamic speed bounds, distributional elliptic regularity, compactness with dominated second moments and jointly measurable density selection. [Sources for the six fields](WHAT_TO_READ.md#the-remaining-fields-of-villanisectioninputs). |
 | `KippMilmanInputs` | Smooth Gaussian Brenier transport regularity, uniform spectral Jacobian bounds, Monge–Ampère identity, third-derivative symmetry, and the compactly supported weighted transport identity ([Kipp and Milman, *A simple proof of the Slicing Theorem via Gaussian transport*](https://arxiv.org/abs/2611.41211), Lemma 2.2 / (2.6)–(2.9) and Appendix A.1; Caffarelli's contraction theorem). |
-| `GaussianSobolevInputs` | Standard Gaussian integration by parts, Gaussian Poincaré inequality, even Gaussian Poincaré inequality (factor `1/2`), and Gaussian divergence pairing bound `‖∇*D‖² ≤ ‖D‖² + ‖∇D‖²`. |
+| `GaussianSobolevInputs` | Gaussian integration by parts, ordinary and even Poincaré inequalities (factors 1 and 1/2) and the divergence pairing estimate for matrix fields. [Sources and specialization](WHAT_TO_READ.md#gaussiansobolevinputs). |
 
 The [claim map](CLAIM_MAP.tsv) pairs each paper result with its Lean declaration, and the [reading guide](WHAT_TO_READ.md) describes the definitions, non-vacuity witness, and proof architecture. Section 6 of the paper (the rotated-square sharpness example illustrating Theorem 1.3) and separate standalone exports of the internal lemmas (Lemmas 3.1, 4.1, 7.1, 8.1, 9.1, and 10.1, which are proved internally inside `EntropyNearCube/Proofs/`) lie outside the six compared statements.
 
@@ -57,6 +57,6 @@ Use the Lean toolchain pinned in `lean-toolchain` (v4.37.1) and the dependencies
 ./scripts/check.sh
 ```
 
-This builds `RegistrySolution`, prints the axioms of all six declarations via `PrintAxioms.lean` (confirming only `propext`, `Classical.choice`, and `Quot.sound`), and runs Lake Comparator against `RegistryChallenge.lean`. A successful run ends with `Your solution is okay!`. The independent check with `nanoda` 0.4.32 ran separately via Comparator on the same solution export.
+This builds `RegistrySolution`, prints the axioms of all six declarations via `PrintAxioms.lean` (confirming only Lean’s three standard axioms), and runs Lake Comparator against `RegistryChallenge.lean`. A successful run ends with `Your solution is okay!`. The independent check with `nanoda` 0.4.32 ran separately via Comparator on the same solution export.
 
 Copyright (C) Dave Goel 2026–now. All rights reserved. See [LICENSE](../LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md).

@@ -44,13 +44,13 @@ def matPartialDeriv {n : ℕ} (A : Vec n → Matrix (Fin n) (Fin n) ℝ) (k : Fi
     Matrix (Fin n) (Fin n) ℝ :=
   Matrix.of fun i j => partialDeriv (fun y => A y i j) k x
 
-/-- Loewner positive semidefinite order `A ⪯ B` on `n × n` real matrices:
+/-- Quadratic form comparison `A ⪯ B`, the Loewner order when both matrices are symmetric.
 `vᵀ A v ≤ vᵀ B v` for all `v ∈ Vec n`. -/
 def matLE {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℝ) : Prop :=
   ∀ v : Vec n, ∑ i : Fin n, ∑ j : Fin n, v i * A i j * v j ≤
     ∑ i : Fin n, ∑ j : Fin n, v i * B i j * v j
 
-/-- Probability law on `Vec n` with Lebesgue density `f`. -/
+/-- Measure with density `ENNReal.ofReal ∘ f`. A nonnegative integrable `f` of mass one gives a probability law. -/
 def lawOfDensity {n : ℕ} (f : Vec n → ℝ) : Measure (Vec n) :=
   volume.withDensity (fun x => ENNReal.ofReal (f x))
 

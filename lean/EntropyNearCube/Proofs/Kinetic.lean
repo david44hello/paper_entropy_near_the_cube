@@ -31,7 +31,7 @@ def symMatFun {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsHermitian)
   hA.eigenvectorUnitary.val * (Matrix.diagonal (fun i => φ (hA.eigenvalues i))) *
     (Matrix.transpose hA.eigenvectorUnitary.val)
 
-/-- Matrix logarithm `S(x) = (log c₀) I - log J(x)` via spectral calculus on `J(x)`. -/
+/-- Apply `y ↦ log c₀ - Real.log y` to the eigenvalues. For positive definite `J(x)` this gives `(log c₀) I - log J(x)`. -/
 def SMat {n : ℕ} (J : Vec n → Matrix (Fin n) (Fin n) ℝ)
     (hJ : ∀ x, (J x).IsHermitian) (x : Vec n) : Matrix (Fin n) (Fin n) ℝ :=
   symMatFun (J x) (hJ x) (fun y => Real.log c0Const - Real.log y)

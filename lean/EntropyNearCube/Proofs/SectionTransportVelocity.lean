@@ -15,15 +15,15 @@ open scoped ENNReal Topology ContDiff BigOperators
 
 namespace EntropyNearCube.Proofs
 
-/-- Conditional slice density `μ_z(dx) = exp(-V(x, z)) / p(z) dx` at height `z`. -/
+/-- Slice `exp(-V(x, z)) / p(z)`, a conditional density when `p(z)` is the positive integral of the numerator. -/
 def sliceDensity {n : ℕ} (V : Vec (n + 1) → ℝ) (p : ℝ → ℝ) (z : ℝ) (x : Vec n) : ℝ :=
   Real.exp (-V (joinVec x (fun _ : Fin 1 => z))) / p z
 
-/-- Mean `m_z = ∫ x dμ_z(x)` of the horizontal slice at height `z`. -/
+/-- First integral of the slice, its mean when normalized with finite first moment. -/
 def sliceMean {n : ℕ} (V : Vec (n + 1) → ℝ) (p : ℝ → ℝ) (z : ℝ) : Vec n :=
   fun i => ∫ x : Vec n, x i * sliceDensity V p z x
 
-/-- Centered horizontal slice density `bar_μ_z(x) = μ_z(x + m_z)`. -/
+/-- Translate the slice by its first integral. This centers a normalized slice with finite first moment. -/
 def centeredSliceDensity {n : ℕ} (V : Vec (n + 1) → ℝ) (p : ℝ → ℝ) (z : ℝ) (x : Vec n) : ℝ :=
   sliceDensity V p z (x + sliceMean V p z)
 
@@ -2538,7 +2538,7 @@ private theorem norm_sq_le_euc {N : ℕ} (x : Vec N) : ‖x‖ ^ 2 ≤ eucSqNorm
 
 def gK (N : ℕ) (δ : ℝ) : ℝ := Real.sqrt ((1 + δ) / (2 * Real.pi * δ)) ^ N
 
-/-- Density of `(X + √δ G) / √(1 + δ)` when `X` has density `g`. -/
+/-- For `δ > 0`, density of `(X + √δ G) / √(1 + δ)` for `X` of density `g` and independent standard Gaussian `G`. -/
 def gH {N : ℕ} (δ : ℝ) (g : Vec N → ℝ) (y : Vec N) : ℝ :=
   gK N δ * ∫ x : Vec N, g x * Real.exp (-eucSqNorm (Real.sqrt (1 + δ) • y - x) / (2 * δ))
 
